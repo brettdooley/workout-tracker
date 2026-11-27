@@ -1,9 +1,9 @@
 import * as M from './model.js';
 import * as B from './backup.js';
 import { lineChart, barChart } from './charts.js';
-import { STARTING_TEMPLATE, SEED_V1, EXERCISE_NOTES } from './seed.js';
+import { STARTING_TEMPLATE, SEED_V1, SEED_V2, EXERCISE_NOTES } from './seed.js';
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const KEY = 'wt.data';
 const app = document.getElementById('app');
 
@@ -122,7 +122,7 @@ function seedState() {
   const parsed = M.parseTemplate(STARTING_TEMPLATE, s);
   const tpl = M.applyParsed(s, parsed);
   s.activeTemplateId = tpl.id;
-  tpl.seed = 2;
+  tpl.seed = 3;
   for (const [name, note] of Object.entries(EXERCISE_NOTES)) {
     const ex = M.findExercise(s, name);
     if (ex) ex.notes = note;
@@ -130,20 +130,30 @@ function seedState() {
   return s;
 }
 
-// Replaces an unedited copy of the first starting routine with the current one.
+// Replaces an unedited copy of an earlier starting routine with the current one.
 // Keeps the same template and day ids so history and "done today" still line up.
+const SEED_TEXTS = { 1: SEED_V1, 2: SEED_V2 };
+const RENAMES = [
+  ['Supported Elevated Left-Leg Squat (mobility)', 'Unweighted Squat Mobility', 'timed'],
+  ['Weighted Split Squat', 'Bulgarian Split Squat', null],
+];
+const RETIRED = ['Wall Push-up Plus', 'Light Band Low Row', 'Low Step-up', 'Left-Knee Heel Slide',
+  'Easy Cardio', 'Bodyweight Squats', 'Hip Hinges', 'Lighter Ramp-up Sets', 'Easy Movement', 'Wrist & Shoulder Rotations', 'Progressive Easy Climbing'];
 function upgradeSeed(s) {
   let changed = false;
   for (const t of Object.values(s.templates)) {
-    if (t.seed >= 2 || M.exportTemplate(s, t) !== SEED_V1) continue;
-    const old = M.findExercise(s, 'Supported Elevated Left-Leg Squat (mobility)');
-    if (old && !M.findExercise(s, 'Unweighted Squat Mobility')) { old.name = 'Unweighted Squat Mobility'; old.type = 'timed'; old.notes = ''; }
+    const v = t.seed || 1;
+    if (!SEED_TEXTS[v] || M.exportTemplate(s, t) !== SEED_TEXTS[v]) continue;
+    for (const [from, to, type] of RENAMES) {
+      const old = M.findExercise(s, from);
+      if (old && !M.findExercise(s, to)) { old.name = to; if (type) { old.type = type; old.notes = ''; } }
+    }
     const nt = M.applyParsed(s, M.parseTemplate(STARTING_TEMPLATE, s));
     delete s.templates[nt.id];
-    nt.id = t.id; nt.seed = 2;
+    nt.id = t.id; nt.seed = 3;
     for (const d of nt.days) { const od = t.days.find((x) => x.weekday === d.weekday); if (od) d.id = od.id; }
     s.templates[t.id] = nt;
-    for (const n of ['Wall Push-up Plus', 'Light Band Low Row']) { const e = M.findExercise(s, n); if (e) e.archived = true; }
+    for (const n of RETIRED) { const e = M.findExercise(s, n); if (e) e.archived = true; }
     for (const [name, note] of Object.entries(EXERCISE_NOTES)) { const e = M.findExercise(s, name); if (e && !e.notes) e.notes = note; }
     if (s.current && !s.current.touched) s.current = null;
     changed = true;

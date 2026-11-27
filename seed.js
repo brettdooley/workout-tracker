@@ -13,6 +13,91 @@ Start: 2026-11-16
 ## Monday: Lower A (Quads & Glutes)
 + Routine A
 + Routine B
+Elevated Single-Leg Squat [bodyweight] | 3 x 6-10/leg
+Bulgarian Split Squat | 3 x 8-12/leg
+Dumbbell Hip Thrust | 3 x 10-15
+Single-Leg Calf Raise [bodyweight] | 3 x 10-15/leg
+Straight-Leg Hollow-Body Hold [timed] | 3 x 20-40s
+
+## Tuesday: Upper A + Climbing
+> At home first, then climbing at the gym.
++ Routine A
+Supported False-Grip Ring Hold [timed] | 3 x 15-30s
+False-Grip Ring Row [bodyweight] | 2 x 5-8
+Weighted Ring Dip [bodyweight] | 3 x 5-8
+Incline Dumbbell Bench | 3 x 6-10
+Chest-Supported Dumbbell Row | 2 x 8-12
+Climbing [check] | 90-120 min | at the gym
+
+## Wednesday: Cycling (Power Development)
+> Cycling-specific warm-up and cooldown are part of the Xert workout.
++ Routine A
++ Routine B
+Cycling Intervals [check] | rotating workout
+~ Week 1, Peak power: 6-8 x 10 sec sprints, about 4 min between starts.
+~ Week 2, VO2max: 5 x 3 min at 120% TP, progressing toward 5 x 4 min at about 115% TP.
+~ Week 3, Anaerobic: 4-6 x 30 sec hard, 4-5 min recovery.
+~ Week 4, Recovery: 45-60 min easy Zone 2.
+
+## Thursday: Upper B + Climbing
+> At home first, then climbing at the gym.
++ Routine A
+Chest-High Strict Bar Pull-up [bodyweight] | 3 x 3-5 | strict, no kip
+Foot-Assisted Strict Ring Muscle-up Transition [bodyweight] | 3 x 3-5 | strict, no kip
+Weighted Push-up [bodyweight] | 3 x 8-12
+Flat Neutral-Grip Dumbbell Bench | 3 x 8-12
+Dumbbell Lateral Raise | 2 x 12-15 | comfortable range
+Climbing [check] | 90-120 min | at the gym
+
+## Friday: Lower B (Glutes & Hamstrings)
++ Routine A
+Single-Leg Romanian Deadlift | 3 x 8-12/leg
+Dumbbell Hip Thrust | 3 x 8-15
+Slider Hamstring Curl [bodyweight] | 2 x 8-12
+Single-Leg Calf Raise [bodyweight] | 2 x 12-20/leg
+Pallof Press [bodyweight] | 2 x 10/side | band
+
+## Saturday: Zone 2 Cycling
++ Routine A
++ Routine B
+Zone 2 Ride [check] | 60-90 min
+
+## Sunday: Recovery
++ Routine A
+Easy Walk [check] | optional
+Weekly Review [check] | weight trend, strength progress, recovery
+
+## Block: Routine A (Daily Mobility)
+Thoracic Extension (foam roller) [bodyweight] | 1 x 8
+Thread the Needle [bodyweight] | 1 x 6/side
+Wall Angel [bodyweight] | 2 x 8
+Shoulder-Blade Glide [bodyweight] | 1 x 10
+Hand-Behind-Back Slide [bodyweight] | 1 x 5/side
+Supine Pelvic Tilt [bodyweight] | 1 x 10
+Dead Bug [bodyweight] | 1 x 8/side
+Unweighted Squat Mobility [timed] | 2 x 30s
+Half-Kneeling Hip Flexor Stretch [timed] | 1 x 30s/side | optional
+
+## Block: Routine B (Shoulder PT)
+Banded External Rotation [bodyweight] | 2 x 15-20/side
+Banded Internal Rotation [bodyweight] | 2 x 15-20/side
+Multidirectional Band Sequence [bodyweight] | 2 x 8-10
+`;
+
+// Version 2, used to recognize an unedited copy on the phone and upgrade it.
+export const SEED_V2 = `# Program: Post-Race Strength & Cut (Nov 2026)
+Start: 2026-11-16
+> Main strength sets: about 1-3 reps in reserve.
+> Add reps within the range before adding weight.
+> Keep technique consistent and joint range comfortable.
+> All muscle-up work strict and controlled: no kipping or swinging.
+> Cut accessory work if climbing or shoulder fatigue hurts recovery.
+> Back off intensity or volume if knee pain, swelling or shoulder symptoms increase.
+> Review progress every four weeks.
+
+## Monday: Lower A (Quads & Glutes)
++ Routine A
++ Routine B
 + Lower Warm-up
 Elevated Single-Leg Squat [bodyweight] | 3 x 6-10/leg
 Weighted Split Squat | 3 x 8-12/leg
@@ -194,7 +279,6 @@ export const EXERCISE_NOTES = {
   'Hand-Behind-Back Slide': 'Slide back of hand gently upward along spine. Stop before lat cramping or pinching.',
   'Supine Pelvic Tilt': 'On back with knees bent, gently alternate anterior and posterior pelvic tilts.',
   'Dead Bug': 'Opposite arm and leg extend while trunk stays stable.',
-  'Left-Knee Heel Slide': 'Slide left heel toward buttocks, pause two seconds at comfortable resistance, then extend.',
   'Banded External Rotation': 'Elbow near side, rotate forearm against band resistance through comfortable range.',
   'Banded Internal Rotation': 'Elbow near side, rotate forearm against band resistance through comfortable range.',
   'Multidirectional Band Sequence': 'Stand on band, raise arms forward, move outward to T position, return forward, raise overhead, and reverse.',
