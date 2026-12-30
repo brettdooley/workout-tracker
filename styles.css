@@ -237,3 +237,4 @@ details.notes summary { font-weight: 600; cursor: pointer; }
 .ex-easy { font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 2px; }
 label.check.easy-box { font-size: 15px; font-weight: 600; color: var(--muted); margin: 8px 0 0 30px; gap: 8px; }
 label.check.easy-box input { width: 20px; height: 20px; }
+.group-note { font-size: 13px; color: var(--muted); margin: 2px 4px 6px; }

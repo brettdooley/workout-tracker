@@ -1,9 +1,9 @@
 import * as M from './model.js';
 import * as B from './backup.js';
 import { lineChart, barChart } from './charts.js';
-import { STARTING_TEMPLATE, SEED_V1, SEED_V2, SEED_V3, SEED_V4, EXERCISE_NOTES } from './seed.js';
+import { STARTING_TEMPLATE, SEED_V1, SEED_V2, SEED_V3, SEED_V4, SEED_V5, EXERCISE_NOTES } from './seed.js';
 
-const VERSION = '1.4.1';
+const VERSION = '1.5.0';
 const KEY = 'wt.data';
 const app = document.getElementById('app');
 
@@ -122,7 +122,7 @@ function seedState() {
   const parsed = M.parseTemplate(STARTING_TEMPLATE, s);
   const tpl = M.applyParsed(s, parsed);
   s.activeTemplateId = tpl.id;
-  tpl.seed = 5;
+  tpl.seed = 6;
   for (const [name, note] of Object.entries(EXERCISE_NOTES)) {
     const ex = M.findExercise(s, name);
     if (ex) ex.notes = note;
@@ -132,12 +132,16 @@ function seedState() {
 
 // Replaces an unedited copy of an earlier starting routine with the current one.
 // Keeps the same template and day ids so history and "done today" still line up.
-const SEED_TEXTS = { 1: SEED_V1, 2: SEED_V2, 3: SEED_V3, 4: SEED_V4 };
+const SEED_TEXTS = { 1: SEED_V1, 2: SEED_V2, 3: SEED_V3, 4: SEED_V4, 5: SEED_V5 };
 const RENAMES = [
   ['Supported Elevated Left-Leg Squat (mobility)', 'Unweighted Squat Mobility', 'timed'],
   ['Weighted Split Squat', 'Bulgarian Split Squat', null],
+  ['Unweighted Squat Mobility', 'Unsupported Deep Squat Hold', null],
+  ['Chest-High Strict Bar Pull-up', 'Strict High Bar Pull-up', null],
+  ['Incline Dumbbell Bench', 'Incline Dumbbell Bench Press', null],
+  ['Flat Neutral-Grip Dumbbell Bench', 'Flat Neutral-Grip Dumbbell Bench Press', null],
 ];
-const RETIRED = ['Supported Elevated Left-Leg Squat (mobility)', 'Supine Pelvic Tilt', 'Dead Bug', 'Wall Push-up Plus', 'Light Band Low Row', 'Low Step-up', 'Left-Knee Heel Slide',
+const RETIRED = ['Supported Elevated Left-Leg Squat (mobility)', 'Straight-Leg Hollow-Body Hold', 'Slider Hamstring Curl', 'Chest-Supported Dumbbell Row', 'Dumbbell Hip Thrust', 'Supine Pelvic Tilt', 'Dead Bug', 'Wall Push-up Plus', 'Light Band Low Row', 'Low Step-up', 'Left-Knee Heel Slide',
   'Easy Cardio', 'Bodyweight Squats', 'Hip Hinges', 'Lighter Ramp-up Sets', 'Easy Movement', 'Wrist & Shoulder Rotations', 'Progressive Easy Climbing'];
 function upgradeSeed(s) {
   let changed = false;
@@ -150,7 +154,7 @@ function upgradeSeed(s) {
     }
     const nt = M.applyParsed(s, M.parseTemplate(STARTING_TEMPLATE, s));
     delete s.templates[nt.id];
-    nt.id = t.id; nt.seed = 5;
+    nt.id = t.id; nt.seed = 6;
     for (const d of nt.days) { const od = t.days.find((x) => x.weekday === d.weekday); if (od) d.id = od.id; }
     s.templates[t.id] = nt;
     for (const n of RETIRED) { const e = M.findExercise(s, n); if (e) e.archived = true; }
@@ -312,6 +316,7 @@ function workoutBody(w, { live }) {
             items.forEach((x) => x.sets.forEach((s) => { s.done = !all; }));
             commit(w, live); renderMain();
           } }, w.exercises.filter((x) => x.group === g && !x.skipped).every((x) => x.sets.every((s) => s.done)) ? 'Undo all' : 'All done')));
+        if (w.groupNotes && w.groupNotes[g]) out.push(h('p', { class: 'group-note' }, w.groupNotes[g]));
       }
     }
     out.push(exerciseCard(w, e, i, { live, tpl }));

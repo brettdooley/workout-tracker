@@ -90,7 +90,7 @@ export function parseSpec(text) {
   let rest = t;
   if (m) { sets = Number(m[1]); rest = m[2].trim(); }
   let per = '';
-  const pm = rest.match(/\s*\/\s*(leg|side|arm)$/i);
+  const pm = rest.match(/\s*\/\s*(leg|side|arm|direction)$/i);
   if (pm) { per = pm[1].toLowerCase(); rest = rest.slice(0, pm.index).trim(); }
   if (/^amrap$/i.test(rest)) return { sets, target: { kind: 'amrap' }, per };
   const r = rest.match(/^(\d+(?:\.\d+)?)(?:\s*[-–]\s*(\d+(?:\.\d+)?))?\s*([a-z]*)$/i);
@@ -347,6 +347,7 @@ export function buildWorkout(state, tpl, day, date) {
     if (it.kind === 'block') {
       const b = tpl.blocks.find((x) => x.id === it.blockId);
       if (!b) continue;
+      if (b.note) { w.groupNotes = w.groupNotes || {}; w.groupNotes[b.name] = b.note; }
       for (const bi of b.items) if (bi.kind === 'ex' && state.exercises[bi.exerciseId]) w.exercises.push(makeEntry(state, bi, b.name, date));
     } else if (state.exercises[it.exerciseId]) {
       w.exercises.push(makeEntry(state, it, null, date));
